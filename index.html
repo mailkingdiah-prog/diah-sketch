@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diah Sketch — Draw Smarter. Sketch Freely. Create Accurately.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0B0B0B;
+    --white: #FFFFFF;
+    --cyan: #00E5FF;
+    --cyan-dim: rgba(0,229,255,0.12);
+    --cyan-glow: rgba(0,229,255,0.06);
+    --gray-1: #111111;
+    --gray-2: #1A1A1A;
+    --gray-3: #242424;
+    --gray-4: #333333;
+    --gray-5: #555555;
+    --gray-6: #888888;
+    --gray-7: #AAAAAA;
+    --border: rgba(255,255,255,0.07);
+    --border-cyan: rgba(0,229,255,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(11,11,11,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.04em;
+    color: var(--gray-6); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--cyan); color: var(--black);
+    font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 10px 22px; border-radius: 2px; text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* SECTIONS */
+  section { position: relative; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 140px 60px 80px;
+    gap: 80px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 28px; height: 1px; background: var(--cyan);
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(46px, 5vw, 72px);
+    line-height: 1.0; letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+  .hero-title em { font-style: normal; color: var(--cyan); }
+  .hero-subtitle {
+    font-size: 16px; font-weight: 300; color: var(--gray-7);
+    line-height: 1.8; max-width: 420px; margin-bottom: 48px;
+  }
+  .hero-ctas { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--cyan); color: var(--black);
+    font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 32px; border-radius: 2px; text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    color: var(--gray-6); font-size: 13px; font-weight: 400;
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--white); }
+  .btn-secondary svg { width: 14px; height: 14px; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .ar-phone-frame {
+    width: 280px; height: 560px; background: var(--gray-2);
+    border-radius: 40px; border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,229,255,0.08), 0 40px 80px rgba(0,0,0,0.6);
+  }
+  .ar-phone-inner {
+    position: absolute; inset: 12px; border-radius: 30px;
+    background: #0D1A1E; overflow: hidden;
+  }
+  .ar-canvas {
+    width: 100%; height: 100%;
+    position: relative; background: #0D1A1E;
+  }
+  .ar-canvas svg { width: 100%; height: 100%; }
+  .ar-hud {
+    position: absolute; top: 20px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .ar-hud-tag {
+    font-family: 'DM Mono', monospace; font-size: 9px; color: var(--cyan);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.2);
+    padding: 4px 8px; border-radius: 2px;
+  }
+  .ar-status {
+    display: flex; align-items: center; gap: 5px;
+    font-family: 'DM Mono', monospace; font-size: 9px; color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+  .ar-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+  .ar-overlay-face {
+    position: absolute; top: 60px; left: 20px; right: 20px;
+    bottom: 80px;
+  }
+  .ar-face-svg { width: 100%; height: 100%; opacity: 0.55; }
+  .ar-grid-overlay {
+    position: absolute; inset: 0; opacity: 0.08;
+  }
+  .ar-anchors {
+    position: absolute; inset: 0;
+  }
+  .anchor-dot {
+    position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--cyan); opacity: 0.7;
+  }
+  .ar-bottom-controls {
+    position: absolute; bottom: 16px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ctrl-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ctrl-btn svg { width: 14px; height: 14px; stroke: var(--gray-6); }
+  .opacity-slider {
+    flex: 1; margin: 0 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .opacity-label {
+    font-family: 'DM Mono', monospace; font-size: 8px; color: var(--gray-5); letter-spacing: 0.05em;
+  }
+  .slider-track {
+    flex: 1; height: 2px; background: var(--gray-4); border-radius: 1px; position: relative;
+  }
+  .slider-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 65%; background: var(--cyan); border-radius: 1px;
+  }
+  .slider-thumb {
+    position: absolute; top: 50%; right: 35%; transform: translate(50%, -50%);
+    width: 8px; height: 8px; border-radius: 50%; background: var(--cyan);
+  }
+
+  .hero-stats {
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .stat-pill {
+    background: var(--gray-2); border: 1px solid var(--border);
+    padding: 12px 18px; border-radius: 8px; white-space: nowrap;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700;
+    color: var(--cyan); line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px; color: var(--gray-6); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0; overflow: hidden;
+    background: var(--gray-1);
+  }
+  .marquee-track {
+    display: flex; gap: 0; animation: scroll 28s linear infinite;
+    width: max-content;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 16px; padding: 0 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gray-5);
+    letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  }
+  .marquee-sep {
+    width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); opacity: 0.4;
+  }
+
+  /* HOW IT WORKS */
+  .section-pad { padding: 120px 60px; }
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(32px, 4vw, 52px); letter-spacing: -1.5px; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--gray-7); font-weight: 300;
+    max-width: 500px; line-height: 1.8;
+  }
+
+  .workflow-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; margin-top: 72px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .workflow-step {
+    background: var(--black);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .workflow-step:hover { background: var(--gray-2); }
+  .step-num {
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gray-5);
+    letter-spacing: 0.1em; margin-bottom: 24px;
+  }
+  .step-icon {
+    width: 40px; height: 40px; border: 1px solid var(--border-cyan);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; background: var(--cyan-glow);
+  }
+  .step-icon svg { width: 18px; height: 18px; stroke: var(--cyan); fill: none; stroke-width: 1.5; }
+  .step-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+    margin-bottom: 10px; letter-spacing: -0.3px;
+  }
+  .step-desc { font-size: 13px; color: var(--gray-6); line-height: 1.7; }
+
+  /* DFMS FEATURE */
+  .dfms-section {
+    padding: 120px 60px;
+    background: var(--gray-1);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .dfms-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+  }
+  .dfms-visual {
+    position: relative; height: 480px;
+    border: 1px solid var(--border); border-radius: 4px;
+    background: #080E10; overflow: hidden;
+  }
+  .dfms-visual svg { width: 100%; height: 100%; }
+  .dfms-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3);
+    padding: 6px 14px; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 9px; color: var(--cyan);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .feature-list { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+  .feature-item {
+    display: grid; grid-template-columns: 24px 1fr;
+    gap: 16px; padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .feature-item:first-child { border-top: 1px solid var(--border); }
+  .fi-check { width: 18px; height: 18px; stroke: var(--cyan); fill: none; stroke-width: 2; margin-top: 2px; }
+  .fi-text { font-size: 14px; color: var(--gray-7); line-height: 1.6; }
+  .fi-text strong { color: var(--white); font-weight: 500; }
+
+  /* FEATURES GRID */
+  .features-section { padding: 120px 60px; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    margin-top: 72px; background: var(--border); border: 1px solid var(--border);
+  }
+  .feat-card {
+    background: var(--black); padding: 40px 36px;
+    transition: background 0.3s;
+  }
+  .feat-card:hover { background: var(--gray-2); }
+  .feat-card-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+  }
+  .feat-card-icon svg { width: 22px; height: 22px; stroke: var(--cyan); fill: none; stroke-width: 1.4; }
+  .feat-card-title {
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+    letter-spacing: -0.3px; margin-bottom: 12px;
+  }
+  .feat-card-desc { font-size: 13px; color: var(--gray-6); line-height: 1.75; }
+
+  /* PRICING */
+  .pricing-section { padding: 120px 60px; background: var(--gray-1); border-top: 1px solid var(--border); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 72px;
+  }
+  .price-card {
+    border: 1px solid var(--border); border-radius: 4px; padding: 40px 36px;
+    background: var(--black); position: relative;
+    transition: border-color 0.3s;
+  }
+  .price-card:hover { border-color: rgba(255,255,255,0.15); }
+  .price-card.featured {
+    border-color: var(--cyan); background: linear-gradient(135deg, rgba(0,229,255,0.04), transparent);
+  }
+  .price-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--cyan); color: var(--black);
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 14px; border-radius: 2px;
+  }
+  .price-plan {
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gray-5);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .price-amount {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 48px; letter-spacing: -2px; line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-amount.cyan { color: var(--cyan); }
+  .price-period {
+    font-size: 13px; color: var(--gray-6); margin-bottom: 36px;
+  }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+  .price-features li {
+    font-size: 13px; color: var(--gray-7); display: flex; gap: 10px; align-items: flex-start;
+  }
+  .price-features li::before {
+    content: ''; flex-shrink: 0; width: 14px; height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7l3.5 3.5L12 3' stroke='%2300E5FF' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: contain; margin-top: 2px;
+  }
+  .price-cta {
+    display: block; text-align: center; padding: 13px;
+    border: 1px solid var(--border); border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gray-7); text-decoration: none;
+    transition: all 0.2s;
+  }
+  .price-cta:hover { border-color: var(--white); color: var(--white); }
+  .price-cta.cyan-cta {
+    background: var(--cyan); border-color: var(--cyan); color: var(--black);
+  }
+  .price-cta.cyan-cta:hover { opacity: 0.9; }
+
+  /* USER TYPES */
+  .users-section { padding: 120px 60px; }
+  .users-grid {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 56px;
+  }
+  .user-pill {
+    border: 1px solid var(--border); border-radius: 100px;
+    padding: 10px 22px; font-size: 13px; color: var(--gray-6);
+    font-weight: 300; letter-spacing: 0.02em;
+    transition: all 0.2s; cursor: default;
+  }
+  .user-pill:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-glow); }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 140px 60px;
+    text-align: center;
+    background: var(--gray-1);
+    border-top: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 300px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0,229,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(36px, 5vw, 64px); letter-spacing: -2px; line-height: 1.05;
+    margin-bottom: 24px; position: relative;
+  }
+  .cta-sub { font-size: 16px; color: var(--gray-7); margin-bottom: 48px; position: relative; }
+  .cta-btns { display: flex; justify-content: center; gap: 16px; position: relative; }
+
+  /* FOOTER */
+  footer {
+    padding: 60px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+    letter-spacing: -0.5px;
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-copy { font-size: 12px; color: var(--gray-5); letter-spacing: 0.02em; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 12px; color: var(--gray-5); text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.08em; font-family: 'DM Mono', monospace;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ANIMATIONS */
+  @keyframes float-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * { animation: float-up 0.7s ease forwards; opacity: 0; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.2s; }
+  .hero-subtitle { animation-delay: 0.3s; }
+  .hero-ctas { animation-delay: 0.4s; }
+
+  .hero-visual { animation: float-up 0.9s 0.3s ease forwards; opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Diah<span>.</span>Sketch</a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#artists">Artists</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">AI-Powered AR Sketching</div>
+    <h1 class="hero-title">
+      Draw with<br><em>AR precision.</em><br>Sketch freely.
+    </h1>
+    <p class="hero-subtitle">
+      Diah Sketch transforms random doodles into a powerful spatial tracking system — projecting your reference images onto any drawing surface with pinpoint AR accuracy.
+    </p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn-primary">Download Free</a>
+      <a href="#how-it-works" class="btn-secondary">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7" cy="7" r="6"/><polygon points="5.5,4.5 5.5,9.5 9.5,7" fill="currentColor" stroke="none"/>
+        </svg>
+        See how it works
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- Phone mockup -->
+    <div class="ar-phone-frame">
+      <div class="ar-phone-inner">
+        <!-- Doodle background -->
+        <svg viewBox="0 0 256 512" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.2">
+          <text x="10" y="30" font-size="9" fill="#00E5FF" font-family="monospace">→ ↑ ✗ ✓</text>
+          <text x="180" y="55" font-size="8" fill="#00E5FF" font-family="monospace">A7</text>
+          <path d="M20 60 Q40 40 60 65 Q80 85 100 60" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <text x="30" y="100" font-size="10" fill="#00E5FF" font-family="monospace">*</text>
+          <text x="200" y="110" font-size="8" fill="#00E5FF" font-family="monospace">∞</text>
+          <path d="M10 130 L30 110 L50 130 L70 115" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <text x="150" y="150" font-size="9" fill="#00E5FF" font-family="monospace">↻</text>
+          <path d="M20 200 C40 180 80 220 100 195" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <text x="60" y="250" font-size="8" fill="#00E5FF" font-family="monospace">x²</text>
+          <text x="190" y="260" font-size="9" fill="#00E5FF" font-family="monospace">▲</text>
+          <path d="M10 310 Q60 280 90 320 Q120 355 160 325" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <text x="30" y="370" font-size="8" fill="#00E5FF" font-family="monospace">□ ○</text>
+          <text x="170" y="400" font-size="9" fill="#00E5FF" font-family="monospace">↗</text>
+          <path d="M20 430 L50 415 L80 435 L110 420 L140 440" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <circle cx="195" cy="460" r="8" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <text x="10" y="490" font-size="8" fill="#00E5FF" font-family="monospace">≈ ∑</text>
+        </svg>
+
+        <!-- AR overlay face portrait -->
+        <svg viewBox="0 0 256 380" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:60px;left:0;right:0;width:100%;height:calc(100% - 100px);opacity:0.5">
+          <!-- Head outline -->
+          <ellipse cx="128" cy="140" rx="70" ry="85" stroke="#00E5FF" stroke-width="0.8" fill="none" stroke-dasharray="3,4"/>
+          <!-- Neck -->
+          <line x1="108" y1="222" x2="100" y2="260" stroke="#00E5FF" stroke-width="0.7" stroke-dasharray="2,3"/>
+          <line x1="148" y1="222" x2="156" y2="260" stroke="#00E5FF" stroke-width="0.7" stroke-dasharray="2,3"/>
+          <!-- Eyes -->
+          <ellipse cx="105" cy="130" rx="14" ry="8" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <ellipse cx="151" cy="130" rx="14" ry="8" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <circle cx="105" cy="130" r="4" fill="rgba(0,229,255,0.3)"/>
+          <circle cx="151" cy="130" r="4" fill="rgba(0,229,255,0.3)"/>
+          <!-- Nose guide -->
+          <path d="M128 100 L128 165 M115 165 Q128 172 141 165" stroke="#00E5FF" stroke-width="0.7" fill="none" stroke-dasharray="2,3"/>
+          <!-- Mouth -->
+          <path d="M108 185 Q128 200 148 185" stroke="#00E5FF" stroke-width="0.8" fill="none"/>
+          <!-- Proportion lines -->
+          <line x1="58" y1="130" x2="198" y2="130" stroke="#00E5FF" stroke-width="0.3" stroke-dasharray="1,4" opacity="0.5"/>
+          <line x1="58" y1="165" x2="198" y2="165" stroke="#00E5FF" stroke-width="0.3" stroke-dasharray="1,4" opacity="0.5"/>
+          <line x1="58" y1="185" x2="198" y2="185" stroke="#00E5FF" stroke-width="0.3" stroke-dasharray="1,4" opacity="0.5"/>
+          <!-- Anchor points -->
+          <circle cx="105" cy="130" r="2.5" fill="#00E5FF" opacity="0.9"/>
+          <circle cx="151" cy="130" r="2.5" fill="#00E5FF" opacity="0.9"/>
+          <circle cx="128" cy="100" r="2" fill="#00E5FF" opacity="0.7"/>
+          <circle cx="128" cy="165" r="2" fill="#00E5FF" opacity="0.7"/>
+          <circle cx="128" cy="185" r="2" fill="#00E5FF" opacity="0.7"/>
+          <circle cx="90" cy="165" r="2" fill="#00E5FF" opacity="0.6"/>
+          <circle cx="166" cy="165" r="2" fill="#00E5FF" opacity="0.6"/>
+          <circle cx="108" cy="185" r="2" fill="#00E5FF" opacity="0.6"/>
+          <circle cx="148" cy="185" r="2" fill="#00E5FF" opacity="0.6"/>
+          <!-- Corner brackets -->
+          <path d="M65 65 L65 80 L80 80" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+          <path d="M191 65 L191 80 L176 80" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+          <path d="M65 235 L65 220 L80 220" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+          <path d="M191 235 L191 220 L176 220" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+        </svg>
+
+        <!-- HUD -->
+        <div class="ar-hud">
+          <div class="ar-hud-tag">AR Active</div>
+          <div class="ar-status">
+            <div class="ar-dot"></div>
+            Tracking
+          </div>
+        </div>
+
+        <!-- Bottom controls -->
+        <div class="ar-bottom-controls">
+          <div class="ctrl-btn">
+            <svg viewBox="0 0 14 14" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="5" r="2.5"/><path d="M1 12c0-3 2.7-5 6-5s6 2 6 5"/>
+            </svg>
+          </div>
+          <div class="opacity-slider">
+            <span class="opacity-label">Opacity</span>
+            <div class="slider-track">
+              <div class="slider-fill"></div>
+              <div class="slider-thumb"></div>
+            </div>
+            <span class="opacity-label">65%</span>
+          </div>
+          <div class="ctrl-btn">
+            <svg viewBox="0 0 14 14" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="4" height="4" rx="0.5"/><rect x="8" y="2" width="4" height="4" rx="0.5"/>
+              <rect x="2" y="8" width="4" height="4" rx="0.5"/><rect x="8" y="8" width="4" height="4" rx="0.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Anchor Points</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">0ms</div>
+        <div class="stat-label">Tracking Loss</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">Any</div>
+        <div class="stat-label">Surface Type</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="mt">
+    <div class="marquee-item">Doodle Fingerprint Mapping <span class="marquee-sep"></span></div>
+    <div class="marquee-item">AR Reference Overlay <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Markerless Tracking <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Real-Time Surface Lock <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Portrait Mode <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Mural Mode <span class="marquee-sep"></span></div>
+    <div class="marquee-item">AI Anatomy Assistant <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Perspective Correction <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Time-Lapse Recording <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Cloud Backup <span class="marquee-sep"></span></div>
+    <!-- Duplicate -->
+    <div class="marquee-item">Doodle Fingerprint Mapping <span class="marquee-sep"></span></div>
+    <div class="marquee-item">AR Reference Overlay <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Markerless Tracking <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Real-Time Surface Lock <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Portrait Mode <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Mural Mode <span class="marquee-sep"></span></div>
+    <div class="marquee-item">AI Anatomy Assistant <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Perspective Correction <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Time-Lapse Recording <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Cloud Backup <span class="marquee-sep"></span></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section-pad" id="how-it-works">
+  <div class="section-label">/ Process</div>
+  <h2 class="section-title">Eight steps from doodle<br>to perfect reference.</h2>
+  <p class="section-sub">No projectors. No grids. No tracing paper. Just draw some random marks and let the AI do the spatial magic.</p>
+
+  <div class="workflow-grid">
+    <div class="workflow-step">
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><path d="M3 9 Q6 5 9 9 Q12 13 15 9"/><circle cx="5" cy="4" r="1.5"/><path d="M13 13 L15 15"/></svg>
+      </div>
+      <div class="step-title">Create Doodle Fingerprint</div>
+      <div class="step-desc">Fill your surface with random symbols, arrows, letters — any marks you like.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="11" rx="1.5"/><circle cx="9" cy="9" r="3"/><path d="M9 2 L9 4"/></svg>
+      </div>
+      <div class="step-title">Capture Surface</div>
+      <div class="step-desc">The app scans your drawing surface with the device camera.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><circle cx="5" cy="5" r="1.5"/><circle cx="13" cy="5" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/><circle cx="9" cy="9" r="1.5"/><path d="M5 5 L9 9 M13 5 L9 9 M5 13 L9 9 M13 13 L9 9"/></svg>
+      </div>
+      <div class="step-title">Generate Fingerprint Map</div>
+      <div class="step-desc">AI converts doodles into thousands of unique geometric anchor points.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">04</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><path d="M3 12 L3 15 L6 15"/><path d="M15 6 L15 3 L12 3"/><rect x="6" y="6" width="6" height="6" rx="1"/></svg>
+      </div>
+      <div class="step-title">Upload Reference</div>
+      <div class="step-desc">Add your reference from gallery, camera, cloud, or AI generation.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">05</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><path d="M4 9 L14 9 M9 4 L9 14"/><circle cx="9" cy="9" r="6"/></svg>
+      </div>
+      <div class="step-title">AI Surface Alignment</div>
+      <div class="step-desc">The fingerprint map is matched against the reference placement area.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">06</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><path d="M2 13 L5 10 L8 12 L11 7 L14 9 L16 6"/><rect x="2" y="2" width="14" height="14" rx="1.5"/></svg>
+      </div>
+      <div class="step-title">AR Projection</div>
+      <div class="step-desc">The reference appears transparently locked over your drawing surface.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">07</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><path d="M9 3 L9 15 M3 9 L15 9"/><path d="M5.5 5.5 Q9 2 12.5 5.5 Q16 9 12.5 12.5 Q9 16 5.5 12.5 Q2 9 5.5 5.5"/></svg>
+      </div>
+      <div class="step-title">Live Tracking</div>
+      <div class="step-desc">Image stays locked to the surface even when you move the device.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">08</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 18 18"><path d="M4 14 L4 9 Q4 5 9 5 Q14 5 14 9 L14 14"/><path d="M2 14 L16 14"/><path d="M7 5 Q9 2 11 5"/></svg>
+      </div>
+      <div class="step-title">Sketch Freely</div>
+      <div class="step-desc">Draw with confidence, guided by the perfectly aligned AR reference.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DFMS SECTION -->
+<section class="dfms-section">
+  <div class="dfms-inner">
+    <!-- Visual -->
+    <div class="dfms-visual">
+      <div class="dfms-badge">Patent Pending</div>
+      <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background grid -->
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#00E5FF" stroke-width="0.15" opacity="0.2"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="480" fill="url(#grid)"/>
+
+        <!-- STAGE 1 — Raw doodles -->
+        <text x="20" y="28" font-size="9" fill="#555" font-family="monospace" letter-spacing="1">STAGE 1 — RAW DOODLES</text>
+        <rect x="20" y="36" width="160" height="90" rx="2" fill="none" stroke="#333" stroke-width="0.8"/>
+        <text x="40" y="65" font-size="8" fill="#00E5FF" font-family="monospace" opacity="0.7">→ ✗ A7 ↑</text>
+        <path d="M30 80 Q50 68 70 80 Q90 92 110 78" stroke="#00E5FF" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <text x="120" y="95" font-size="7" fill="#00E5FF" font-family="monospace" opacity="0.7">∞ □</text>
+        <text x="35" y="112" font-size="8" fill="#00E5FF" font-family="monospace" opacity="0.6">* ≈ ↻ x²</text>
+
+        <!-- Arrow down -->
+        <line x1="100" y1="128" x2="100" y2="148" stroke="#00E5FF" stroke-width="0.8" opacity="0.5"/>
+        <polygon points="95,145 100,155 105,145" fill="#00E5FF" opacity="0.5"/>
+
+        <!-- STAGE 2 — Feature extraction -->
+        <text x="20" y="170" font-size="9" fill="#555" font-family="monospace" letter-spacing="1">STAGE 2 — FEATURE EXTRACTION</text>
+        <rect x="20" y="178" width="160" height="90" rx="2" fill="none" stroke="#333" stroke-width="0.8"/>
+        <!-- Feature highlighted contours -->
+        <circle cx="45" cy="215" r="6" fill="none" stroke="#00E5FF" stroke-width="1.2" opacity="0.9"/>
+        <circle cx="45" cy="215" r="2" fill="#00E5FF" opacity="0.8"/>
+        <circle cx="80" cy="205" r="5" fill="none" stroke="#00E5FF" stroke-width="1.2" opacity="0.9"/>
+        <circle cx="80" cy="205" r="2" fill="#00E5FF" opacity="0.8"/>
+        <circle cx="118" cy="222" r="7" fill="none" stroke="#00E5FF" stroke-width="1.2" opacity="0.9"/>
+        <circle cx="118" cy="222" r="2" fill="#00E5FF" opacity="0.8"/>
+        <circle cx="60" cy="245" r="4" fill="none" stroke="#00E5FF" stroke-width="1.2" opacity="0.9"/>
+        <circle cx="60" cy="245" r="2" fill="#00E5FF" opacity="0.8"/>
+        <circle cx="155" cy="210" r="5" fill="none" stroke="#00E5FF" stroke-width="1.2" opacity="0.9"/>
+        <circle cx="155" cy="210" r="2" fill="#00E5FF" opacity="0.8"/>
+
+        <!-- Arrow down -->
+        <line x1="100" y1="270" x2="100" y2="290" stroke="#00E5FF" stroke-width="0.8" opacity="0.5"/>
+        <polygon points="95,287 100,297 105,287" fill="#00E5FF" opacity="0.5"/>
+
+        <!-- STAGE 3 — Anchor network -->
+        <text x="20" y="312" font-size="9" fill="#555" font-family="monospace" letter-spacing="1">STAGE 3 — SPATIAL FINGERPRINT</text>
+        <rect x="20" y="320" width="160" height="120" rx="2" fill="none" stroke="#00E5FF" stroke-width="0.8" opacity="0.5"/>
+        <!-- Network mesh -->
+        <line x1="45" y1="355" x2="80" y2="345" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="80" y1="345" x2="118" y2="362" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="118" y1="362" x2="155" y2="350" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="45" y1="355" x2="60" y2="385" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="80" y1="345" x2="60" y2="385" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="80" y1="345" x2="118" y2="362" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="118" y1="362" x2="60" y2="385" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="118" y1="362" x2="95" y2="415" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="155" y1="350" x2="118" y2="415" stroke="#00E5FF" stroke-width="0.4" opacity="0.3"/>
+        <line x1="60" y1="385" x2="95" y2="415" stroke="#00E5FF" stroke-width="0.4" opacity="0.5"/>
+        <line x1="155" y1="350" x2="155" y2="395" stroke="#00E5FF" stroke-width="0.4" opacity="0.3"/>
+        <line x1="60" y1="385" x2="155" y2="395" stroke="#00E5FF" stroke-width="0.4" opacity="0.3"/>
+        <!-- Anchor dots -->
+        <circle cx="45" cy="355" r="3.5" fill="#00E5FF" opacity="0.9"/>
+        <circle cx="80" cy="345" r="3.5" fill="#00E5FF" opacity="0.9"/>
+        <circle cx="118" cy="362" r="3.5" fill="#00E5FF" opacity="0.9"/>
+        <circle cx="155" cy="350" r="3.5" fill="#00E5FF" opacity="0.9"/>
+        <circle cx="60" cy="385" r="3" fill="#00E5FF" opacity="0.7"/>
+        <circle cx="95" cy="415" r="3" fill="#00E5FF" opacity="0.7"/>
+        <circle cx="155" cy="395" r="3" fill="#00E5FF" opacity="0.7"/>
+
+        <!-- Right side: AR result preview -->
+        <text x="220" y="28" font-size="9" fill="#555" font-family="monospace" letter-spacing="1">AR PROJECTION RESULT</text>
+        <rect x="220" y="36" width="160" height="220" rx="2" fill="none" stroke="#00E5FF" stroke-width="0.8" opacity="0.4"/>
+        <!-- Face outline projected -->
+        <ellipse cx="300" cy="130" rx="52" ry="64" stroke="#00E5FF" stroke-width="0.8" fill="none" stroke-dasharray="3,4" opacity="0.7"/>
+        <ellipse cx="278" cy="115" rx="10" ry="6" stroke="#00E5FF" stroke-width="0.7" fill="rgba(0,229,255,0.12)"/>
+        <ellipse cx="322" cy="115" rx="10" ry="6" stroke="#00E5FF" stroke-width="0.7" fill="rgba(0,229,255,0.12)"/>
+        <line cx="300" y1="80" x2="300" y2="148" stroke="#00E5FF" stroke-width="0.5" fill="none"/>
+        <line x1="300" y1="80" x2="300" y2="148" stroke="#00E5FF" stroke-width="0.5" opacity="0.5"/>
+        <path d="M285 148 Q300 155 315 148" stroke="#00E5FF" stroke-width="0.7" fill="none" opacity="0.5"/>
+        <path d="M280 165 Q300 178 320 165" stroke="#00E5FF" stroke-width="0.8" fill="none" opacity="0.8"/>
+        <!-- Crosshair lines -->
+        <line x1="248" y1="115" x2="352" y2="115" stroke="#00E5FF" stroke-width="0.25" stroke-dasharray="1,4" opacity="0.4"/>
+        <line x1="248" y1="148" x2="352" y2="148" stroke="#00E5FF" stroke-width="0.25" stroke-dasharray="1,4" opacity="0.4"/>
+        <line x1="248" y1="165" x2="352" y2="165" stroke="#00E5FF" stroke-width="0.25" stroke-dasharray="1,4" opacity="0.4"/>
+        <!-- Corner marks -->
+        <path d="M226 42 L226 52 L236 52" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+        <path d="M374 42 L374 52 L364 52" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+        <path d="M226 250 L226 240 L236 240" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+        <path d="M374 250 L374 240 L364 240" stroke="#00E5FF" stroke-width="1" fill="none" opacity="0.8"/>
+        <!-- Anchor points on projected face -->
+        <circle cx="278" cy="115" r="2.5" fill="#00E5FF"/>
+        <circle cx="322" cy="115" r="2.5" fill="#00E5FF"/>
+        <circle cx="300" cy="82" r="2" fill="#00E5FF" opacity="0.8"/>
+        <circle cx="300" cy="148" r="2" fill="#00E5FF" opacity="0.8"/>
+        <circle cx="285" cy="165" r="2" fill="#00E5FF" opacity="0.7"/>
+        <circle cx="315" cy="165" r="2" fill="#00E5FF" opacity="0.7"/>
+
+        <!-- Status label -->
+        <rect x="240" y="218" width="120" height="24" rx="2" fill="rgba(0,229,255,0.08)" stroke="rgba(0,229,255,0.2)" stroke-width="0.8"/>
+        <text x="300" y="234" font-size="9" fill="#00E5FF" font-family="monospace" text-anchor="middle" letter-spacing="1">● LOCKED · 847 PTS</text>
+
+        <!-- DFMS label box -->
+        <rect x="220" y="340" width="160" height="100" rx="2" fill="rgba(0,229,255,0.04)" stroke="rgba(0,229,255,0.2)" stroke-width="0.8"/>
+        <text x="300" y="364" font-size="11" fill="#00E5FF" font-family="monospace" text-anchor="middle" font-weight="bold">DFMS</text>
+        <text x="300" y="380" font-size="8" fill="#888" font-family="monospace" text-anchor="middle">Doodle Fingerprint</text>
+        <text x="300" y="392" font-size="8" fill="#888" font-family="monospace" text-anchor="middle">Mapping System</text>
+        <text x="300" y="408" font-size="8" fill="#555" font-family="monospace" text-anchor="middle">PATENT PENDING</text>
+        <text x="300" y="424" font-size="8" fill="#00E5FF" font-family="monospace" text-anchor="middle">v1.0</text>
+      </svg>
+    </div>
+
+    <!-- Text -->
+    <div>
+      <div class="section-label">/ Core Innovation</div>
+      <h2 class="section-title">The Doodle Fingerprint<br>Mapping System.</h2>
+      <p class="section-sub">A patentable computer vision system that converts random user-created doodles into a unique spatial fingerprint for AR tracking and reference alignment.</p>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <svg class="fi-check" viewBox="0 0 18 18"><path d="M3 9 L7 13 L15 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="fi-text"><strong>No QR codes or printed markers</strong> — works with completely random doodles you already draw.</div>
+        </div>
+        <div class="feature-item">
+          <svg class="fi-check" viewBox="0 0 18 18"><path d="M3 9 L7 13 L15 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="fi-text"><strong>Every user gets a unique tracking map</strong> — generated from their own natural mark-making style.</div>
+        </div>
+        <div class="feature-item">
+          <svg class="fi-check" viewBox="0 0 18 18"><path d="M3 9 L7 13 L15 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="fi-text"><strong>Works on any surface</strong> — paper, canvas, walls, wood, and textured materials.</div>
+        </div>
+        <div class="feature-item">
+          <svg class="fi-check" viewBox="0 0 18 18"><path d="M3 9 L7 13 L15 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="fi-text"><strong>Occlusion recovery</strong> — re-anchors instantly even when the camera briefly loses sight of key marks.</div>
+        </div>
+        <div class="feature-item">
+          <svg class="fi-check" viewBox="0 0 18 18"><path d="M3 9 L7 13 L15 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="fi-text"><strong>Multi-angle recognition</strong> — maintains accurate alignment across extreme camera angles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-label">/ Capabilities</div>
+  <h2 class="section-title">Every tool a serious<br>artist needs.</h2>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><path d="M11 3 Q18 3 18 11 Q18 19 11 19 Q4 19 4 11 Q4 3 11 3"/><circle cx="11" cy="11" r="3"/></svg>
+      </div>
+      <div class="feat-card-title">Portrait Drawing Mode</div>
+      <div class="feat-card-desc">Optimized facial proportion guides with automatic eye, nose, and jawline anchor detection.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><path d="M11 3 L11 19 M5 6 L17 6 M4 12 L18 12"/><circle cx="11" cy="3" r="1.5"/></svg>
+      </div>
+      <div class="feat-card-title">Figure Drawing Mode</div>
+      <div class="feat-card-desc">Full-body reference support with posture, proportion, and perspective assistance built in.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><path d="M3 19 L10 5 L19 19 Z"/><path d="M7 13 L15 13"/></svg>
+      </div>
+      <div class="feat-card-title">Architecture Mode</div>
+      <div class="feat-card-desc">Enhanced perspective guidance and vanishing point tools for buildings and structural drawings.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><rect x="3" y="5" width="16" height="12" rx="1.5"/><path d="M7 3 L7 5 M15 3 L15 5 M3 9 L19 9"/></svg>
+      </div>
+      <div class="feat-card-title">Wall Mural Mode</div>
+      <div class="feat-card-desc">Projects references onto large-scale wall surfaces for muralists and installation artists.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><path d="M4 4 L18 4 L18 18 L4 18 Z"/><path d="M8 4 L8 18 M4 9 L8 9"/><path d="M8 14 Q13 11 18 14"/></svg>
+      </div>
+      <div class="feat-card-title">Opacity Control</div>
+      <div class="feat-card-desc">Fine-tune reference transparency from 0–100% for the perfect balance between guide and canvas.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="3"/><path d="M11 3 L11 7 M11 15 L11 19 M3 11 L7 11 M15 11 L19 11"/></svg>
+      </div>
+      <div class="feat-card-title">AI Anatomy Assistant</div>
+      <div class="feat-card-desc">Real-time anatomical guidance for figure drawing — muscles, proportions, skeletal landmarks.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><path d="M3 15 L8 9 L13 12 L18 6"/><circle cx="3" cy="15" r="1.5"/><circle cx="8" cy="9" r="1.5"/><circle cx="13" cy="12" r="1.5"/><circle cx="18" cy="6" r="1.5"/></svg>
+      </div>
+      <div class="feat-card-title">Time-Lapse Recording</div>
+      <div class="feat-card-desc">Automatically records your entire drawing process from start to finish in a stunning time-lapse.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><path d="M4 6 Q11 2 18 6 Q22 11 18 16 Q11 20 4 16 Q0 11 4 6"/><path d="M11 7 L11 15 M7 11 L15 11"/></svg>
+      </div>
+      <div class="feat-card-title">Multi-Reference Blending</div>
+      <div class="feat-card-desc">Overlay and blend multiple references simultaneously for complex compositional work.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="12" y="3" width="7" height="7" rx="1"/><rect x="3" y="12" width="7" height="7" rx="1"/><rect x="12" y="12" width="7" height="7" rx="1"/></svg>
+      </div>
+      <div class="feat-card-title">Project Management</div>
+      <div class="feat-card-desc">Organise all your projects into folders and collections with cloud backup on Pro.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label">/ Pricing</div>
+  <h2 class="section-title">Start free. Scale<br>when you're ready.</h2>
+
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="price-card">
+      <div class="price-plan">Free</div>
+      <div class="price-amount">$0</div>
+      <div class="price-period">Forever free</div>
+      <ul class="price-features">
+        <li>20 projects per month</li>
+        <li>Basic AR tracking</li>
+        <li>Opacity & scaling controls</li>
+        <li>Portrait & Figure modes</li>
+        <li>Diah Sketch watermark</li>
+      </ul>
+      <a href="#" class="price-cta">Download Free</a>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card featured">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-plan">Pro</div>
+      <div class="price-amount cyan">$9.99</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>Unlimited projects</li>
+        <li>Advanced AR tracking</li>
+        <li>No watermark</li>
+        <li>Cloud backup & sync</li>
+        <li>All drawing modes</li>
+        <li>AI Anatomy Assistant</li>
+        <li>Time-Lapse recording</li>
+      </ul>
+      <a href="#" class="price-cta cyan-cta">Start Pro — $9.99/mo</a>
+    </div>
+
+    <!-- Lifetime -->
+    <div class="price-card">
+      <div class="price-plan">Lifetime</div>
+      <div class="price-amount">$79.99</div>
+      <div class="price-period">one-time payment</div>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>All future features included</li>
+        <li>Priority support</li>
+        <li>Early access to beta features</li>
+        <li>Smart Glass integration (coming)</li>
+      </ul>
+      <a href="#" class="price-cta">Get Lifetime Access</a>
+    </div>
+  </div>
+</section>
+
+<!-- USER TYPES -->
+<section class="users-section" id="artists">
+  <div class="section-label">/ For Every Artist</div>
+  <h2 class="section-title">Built for how<br>you create.</h2>
+  <p class="section-sub">Whether you're a tattoo artist working on skin or a muralist painting a building — Diah Sketch adapts to your craft.</p>
+  <div class="users-grid">
+    <div class="user-pill">Portrait Artists</div>
+    <div class="user-pill">Comic Artists</div>
+    <div class="user-pill">Illustrators</div>
+    <div class="user-pill">Art Students</div>
+    <div class="user-pill">Tattoo Artists</div>
+    <div class="user-pill">Mural Artists</div>
+    <div class="user-pill">Architects</div>
+    <div class="user-pill">Fashion Illustrators</div>
+    <div class="user-pill">Animation Artists</div>
+    <div class="user-pill">Industrial Designers</div>
+    <div class="user-pill">Professional Artists</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="text-align:center;justify-content:center;display:flex">/ Get Started</div>
+  <h2 class="cta-title">
+    Your doodles are now<br><span style="color:var(--cyan)">the most powerful tool</span><br>in your studio.
+  </h2>
+  <p class="cta-sub">Download free. No projector. No grid. Just draw.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-primary">Download for iOS</a>
+    <a href="#" class="btn-primary" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--white);">Download for Android</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Diah<span>.</span>Sketch</div>
+  <div class="footer-copy">© 2025 Diah Sketch. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
